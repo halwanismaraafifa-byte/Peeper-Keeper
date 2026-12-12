@@ -111,13 +111,15 @@ footer{text-align:center;color:var(--mut);font-size:13px;margin-top:28px}
 
 <section id="buy" hidden>
 <div class="pic"><svg viewBox="0 0 120 120"><use href="#pk"/></svg></div>
-<div class="row" style="margin:14px 0 0"><div><h1 class="pg" style="margin:0;font-size:22px">PeeperKeeper Clip</h1><span class="meta">Wearable anti-microsleep clip for drivers</span></div><div class="price">[YOUR PRICE]<small>per unit</small></div></div>
+<div class="row" style="margin:14px 0 0"><div><h1 class="pg" style="margin:0;font-size:22px">PeeperKeeper Clip</h1><span class="meta">Wearable anti-microsleep clip for drivers</span></div><div class="price">Rp 2.300.000<small>per unit</small></div></div>
+<p class="meta" style="margin:10px 0 0">Fleet orders of 10 or more: contact us for a quote.</p>
 <div class="tog"><button aria-pressed="true">Single unit</button><button aria-pressed="false">Fleet pack</button></div>
 <div class="card qty" style="margin:0">Quantity<div><button id="minus" aria-label="Decrease">−</button><span id="qn">1</span><button id="plus" aria-label="Increase">+</button></div></div>
+<p class="meta" style="margin:8px 4px 0;font-size:15px">Total: <b id="tot" style="color:var(--gt)">Rp 2.300.000</b></p>
 <button class="btn w" id="add" style="margin-top:12px">Add to cart</button>
 <p class="ok" id="added" hidden></p>
 <a class="btn o w" href="#contact" data-fleet style="margin-top:10px">Request fleet quote</a>
-<div class="card spec"><h2 style="color:var(--ink)">Product information</h2><div><span>Battery life</span><span>[spec]</span></div><div><span>Weight</span><span>[spec]</span></div><div><span>Connectivity</span><span>[spec]</span></div><div><span>In the box</span><span>[items]</span></div></div>
+<div class="card spec"><h2 style="color:var(--ink)">Product information</h2><div><span>Price</span><span>Rp 2.300.000 / unit</span></div><div><span>Installation fee</span><span>Rp 100.000</span></div><div><span>Repair fee</span><span>Rp 280.000</span></div><div><span>Warranty</span><span>1 year</span></div><div><span>Alert</span><span>Audible alarm</span></div><div><span>Privacy</span><span>No face images stored</span></div></div>
 </section>
 
 <section id="news" hidden>
@@ -167,24 +169,4 @@ function show(){var h=location.hash.slice(1);
 if(h.indexOf("news-")===0){var n=NEWS[parseInt(h.slice(5),10)-1];if(n){$("art").innerHTML=chip(n)+'<h1 class="pg" style="margin:8px 0 2px">'+n.t+'</h1><span class="meta">'+n.d+' · '+n.r+'</span><div class="card art">'+n.b.map(function(p){return "<p>"+p+"</p>"}).join("")+'</div>';h="article"}}
 if(h!=="how"&&h!=="article"&&views.indexOf(h)<0)h="product";
 var v=h==="how"?"product":h,nv=v==="article"?"news":v;
-views.concat(["article"]).forEach(function(x){$(x).hidden=x!==v});
-document.querySelectorAll("#nav a").forEach(function(a){a.getAttribute("href")==="#"+nv?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current")});
-if(h!=="how")window.scrollTo(0,0)}
-addEventListener("hashchange",show);show();
-var cart=0,qty=1;
-function setQ(n){qty=Math.max(1,n);$("qn").textContent=qty}
-$("plus").onclick=function(){setQ(qty+1)};$("minus").onclick=function(){setQ(qty-1)};
-document.querySelectorAll(".tog button").forEach(function(b){b.onclick=function(){document.querySelectorAll(".tog button").forEach(function(x){x.setAttribute("aria-pressed",x===b)});if(b.textContent==="Fleet pack")setQ(Math.max(qty,10))}});
-$("add").onclick=function(){cart+=qty;$("badge").hidden=false;$("badge").textContent=cart;$("added").hidden=false;$("added").textContent=qty+" added to cart ✓"};
-$("cartBtn").onclick=function(){location.hash="#buy"};
-document.querySelectorAll("[data-fleet]").forEach(function(a){a.addEventListener("click",function(){$("t").value="Buying a fleet pack"})});
-var faqs=[["Does PeeperKeeper store face images?","No. The AI runs on the device, analyzes in real time, and does not store faces."],["Who is PeeperKeeper for?","Professional drivers and the fleets that employ them, such as logistics, mining and construction."],["How does the clip alert the driver?","The clip sounds an audible alarm as soon as a microsleep is detected, so the driver can react right away."],["How do I order for a whole fleet?","Choose Fleet pack on the Buy page or tap Request fleet quote and our team will get back to you."],["What are the warranty and return terms?","[Add your warranty and return terms here.]"]];
-function render(f){var h="";faqs.forEach(function(q,i){if(f&&(q[0]+q[1]).toLowerCase().indexOf(f)<0)return;h+='<div class="q'+(i===0&&!f?" open":"")+'"><button aria-expanded="'+(i===0&&!f)+'"><span>'+q[0]+'</span><span>'+(i===0&&!f?"⌃":"⌄")+'</span></button><p'+(i===0&&!f?"":" hidden")+'>'+q[1]+'</p></div>'});$("faq").innerHTML=h||'<p class="meta" style="margin-top:14px">No matching questions.</p>'}
-render("");
-$("faq").onclick=function(e){var b=e.target.closest("button");if(!b)return;var q=b.parentNode,p=q.querySelector("p"),o=p.hidden;p.hidden=!o;q.classList.toggle("open",o);b.setAttribute("aria-expanded",o);b.lastChild.textContent=o?"⌃":"⌄"};
-$("sq").oninput=function(){render(this.value.trim().toLowerCase())};
-$("sub").onsubmit=function(e){e.preventDefault();this.innerHTML='<b style="font-size:16px">Thanks, you’re subscribed! ✓</b>'};
-$("cf").onsubmit=function(e){e.preventDefault();var b="Name: "+$("n").value+"\nCompany: "+$("c").value+"\nEmail: "+$("e").value+"\n\n"+$("m").value;location.href="mailto:"+EMAIL+"?subject="+encodeURIComponent($("t").value)+"&body="+encodeURIComponent(b)};
-</script>
-</body>
-</html>
+views.concat(["a
